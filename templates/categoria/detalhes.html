@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block titulo_conteudo %} Detalhes da Categoria {% endblock %}
+
+{% block conteudo %}
+
+<div class="card">
+    <div class="card-header">
+        Informações do Registro
+    </div>
+    <div class="card-body">
+        <p><strong>ID:</strong> {{ categoria.id }}</p>
+        <p><strong>Descrição:</strong> {{ categoria.nome }}</p>
+        <p><strong>Ordem:</strong> {{ categoria.ordem }}</p>
+    </div>
+</div>
+
+<button onclick="location='{% url 'categoria' %}'" class="btn btn-secondary mt-4" type="button">Voltar</button>
+<button onclick="location='{% url 'editar_categoria' categoria.id %}'" class="btn btn-warning mt-4" type="button">Alterar</button>
+
+{% endblock %}
