@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block titulo_conteudo %} Detalhes do Produto {% endblock %}
+
+{% block conteudo %}
+
+<div class="card">
+    <div class="card-header">
+        Informações do Produto
+    </div>
+    <div class="card-body">
+        <p><strong>ID:</strong> {{ produto.id }}</p>
+        <p><strong>Nome:</strong> {{ produto.nome }}</p>
+        <p><strong>Preço (R$):</strong> {{ produto.preco }}</p>
+        <p><strong>Categoria:</strong> {{ produto.categoria.nome }}</p>
+
+        {% if produto.img_base64 %}
+            <p><strong>Imagem:</strong></p>
+            <img src="{{ produto.img_base64 }}" alt="{{ produto.nome }}" style="max-width: 200px; max-height: 200px; border: 1px solid #ccc; border-radius: 5px;">
+        {% else %}
+            <p><strong>Imagem:</strong> Nenhuma imagem cadastrada.</p>
+        {% endif %}
+    </div>
+</div>
+
+<button onclick="location='{% url 'produto' %}'" class="btn btn-secondary mt-4" type="button">Voltar</button>
+<button onclick="location='{% url 'editar_produto' produto.id %}'" class="btn btn-warning mt-4" type="button">Editar</button>
+
+{% endblock %}

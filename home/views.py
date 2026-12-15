@@ -13,6 +13,11 @@ def categoria(request):
     }
     return render(request, 'categoria/lista.html',contexto)
 
+
+
+##################### Categoria #####################
+
+
 def form_categoria(request):
     if request.method == 'POST':
        form = CategoriaForm(request.POST) # instancia o modelo com os dados do form
@@ -70,4 +75,134 @@ def remover_categoria(request, id):
     return redirect('categoria')
 
 
+##################### CLIENTE #####################
 
+def cliente(request):
+    contexto = {
+        'lista': Cliente.objects.all().order_by('-id'),
+    }
+    return render(request, 'cliente/lista.html', contexto)
+
+
+def form_cliente(request):
+    if request.method == 'POST':
+        form = ClienteForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Operação realizada com Sucesso')
+            return redirect('cliente')
+    else:
+        form = ClienteForm()
+    contexto = {
+        'form': form,
+    }
+    return render(request, 'cliente/formulario.html', contexto)
+
+
+def editar_cliente(request, id):
+    try:
+        cliente = Cliente.objects.get(pk=id)
+    except Cliente.DoesNotExist:
+        messages.error(request, 'Registro não encontrado')
+        return redirect('cliente')
+
+    if request.method == 'POST':
+        form = ClienteForm(request.POST, instance=cliente)
+        if form.is_valid():
+            cliente = form.save()
+            messages.success(request, 'Operação realizada com Sucesso')
+            return redirect('cliente')
+    else:
+        form = ClienteForm(instance=cliente)
+    return render(request, 'cliente/formulario.html', {'form': form})
+
+
+def detalhes_cliente(request, id):
+    try:
+        cliente = Cliente.objects.get(pk=id)
+    except Cliente.DoesNotExist:
+        messages.error(request, 'Registro não encontrado')
+        return redirect('cliente')
+
+    contexto = {
+        'cliente': cliente,
+    }
+    return render(request, 'cliente/detalhes.html', contexto)
+
+
+def remover_cliente(request, id):
+    try:
+        cliente = Cliente.objects.get(pk=id)
+    except Cliente.DoesNotExist:
+        messages.error(request, 'Registro não encontrado')
+        return redirect('cliente')
+
+    cliente.delete()
+    messages.success(request, 'Registro excluído com sucesso!')
+    return redirect('cliente')
+
+##################### PRODUTO #####################
+
+def produto(request):
+    contexto = {
+        'lista': Produto.objects.all().order_by('-id'),
+    }
+    return render(request, 'produto/lista.html', contexto)
+
+
+def form_produto(request):
+    if request.method == 'POST':
+        form = ProdutoForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Operação realizada com Sucesso')
+            return redirect('produto')
+    else:
+        form = ProdutoForm()
+    contexto = {
+        'form': form,
+    }
+    return render(request, 'produto/formulario.html', contexto)
+
+
+def editar_produto(request, id):
+    try:
+        produto = Produto.objects.get(pk=id)
+    except Produto.DoesNotExist:
+        messages.error(request, 'Registro não encontrado')
+        return redirect('produto')
+
+    if request.method == 'POST':
+        form = ProdutoForm(request.POST, instance=produto)
+        if form.is_valid():
+            produto = form.save()
+            messages.success(request, 'Operação realizada com Sucesso')
+            return redirect('produto')
+    else:
+        form = ProdutoForm(instance=produto)
+    return render(request, 'produto/formulario.html', {'form': form})
+
+
+def detalhes_produto(request, id):
+    try:
+        produto = Produto.objects.get(pk=id)
+    except Produto.DoesNotExist:
+        messages.error(request, 'Registro não encontrado')
+        return redirect('produto')
+
+    contexto = {
+        'produto': produto,
+    }
+    return render(request, 'produto/detalhes.html', contexto)
+
+
+def remover_produto(request, id):
+    try:
+        produto = Produto.objects.get(pk=id)
+    except Produto.DoesNotExist:
+        messages.error(request, 'Registro não encontrado')
+        return redirect('produto')
+
+    produto.delete()
+    messages.success(request, 'Registro excluído com sucesso!')
+    return redirect('produto')

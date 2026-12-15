@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block titulo_conteudo %} Formulário de Produtos {% endblock %}
+
+{% block conteudo %}
+
+<form method="post">
+    {% csrf_token %}
+
+    <p>
+        <label for="{{ form.nome.id_for_label }}">Nome do Produto:</label>
+        {{ form.nome }}
+        {{ form.nome.errors }}
+    </p>
+
+    <p>
+        <label for="{{ form.preco.id_for_label }}">Preço do Produto:</label>
+        {{ form.preco }}
+        {{ form.preco.errors }}
+    </p>
+
+    <p>
+        <label for="{{ form.categoria.id_for_label }}">Categoria:</label>
+        {{ form.categoria }}
+        {{ form.categoria.errors }}
+    </p>
+
+    <fieldset class="fieldset">
+        <label for="imagem">Imagem:</label>
+        <input type="hidden"
+               id="img_base64"
+               class="img_init"
+               data-canvas="imageCanvas"
+               value="{{ form.instance.img_base64 }}"
+               name="img_base64">
+
+        <input type="file" id="imagem"
+               name="imagem"
+               data-hidden="img_base64"
+               class="img_upload form-control"
+               accept="image/*"><br>
+
+        <canvas class="canvas" id="imageCanvas" width="200" height="200"></canvas><br>
+    </fieldset>
+
+    <button onclick="location='{% url 'produto' %}'" class="btn btn-secondary mt-4" type="button">Voltar</button>
+    <button class="btn btn-primary mt-4" type="submit">Salvar</button>
+</form>
+
+{% endblock %}
